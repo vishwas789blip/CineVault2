@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVault | Login / Sign Up</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">CineVault</a>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-tabs">
+            <button id="tab-login" class="active">Log In</button>
+            <button id="tab-signup">Sign Up</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <h2>Welcome Back</h2>
+            <label for="login-username">Username:</label>
+            <input type="text" id="login-username" required autocomplete="username">
+            
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password" required autocomplete="current-password">
+            
+            <p id="login-error" class="error-message"></p>
+            
+            <button type="submit">Log In</button>
+        </form>
+
+        <form id="signup-form" class="auth-form" style="display: none;">
+            <h2>Create Account</h2>
+            <label for="signup-username">Username:</label>
+            <input type="text" id="signup-username" required autocomplete="username">
+            
+            <label for="signup-password">Password:</label>
+            <input type="password" id="signup-password" required autocomplete="new-password">
+            
+            <p id="signup-error" class="error-message"></p>
+            
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+    <script src="auth.js"></script> 
+</body>
+</html>

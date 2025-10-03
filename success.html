@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success! | CineVault</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">CineVault</a>
+    </header>
+
+    <div class="success-container container">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1>Success!</h1>
+        <p id="message">Processing your request...</p>
+        
+        <p class="redirect-info" style="color: #64748b; font-size: 1rem;">
+            Redirecting to the main site in <span id="countdown">5</span> seconds...
+        </p>
+        
+        <a href="index.html">Start Browsing Movies Now</a>
+    </div>
+
+    <script>
+        // --- Auto-Redirect and Dynamic Message Logic ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const messageElement = document.getElementById('message');
+            const countdownElement = document.getElementById('countdown');
+            const status = localStorage.getItem('authStatus');
+
+            // 1. Set Dynamic Message
+            if (status === 'loggedIn') {
+                messageElement.textContent = "Welcome back! You have successfully logged in.";
+            } else if (status === 'signedUp') {
+                 messageElement.textContent = "Welcome to CineVault! Your account is ready.";
+            } else {
+                 messageElement.textContent = "Operation successful.";
+            }
+            
+            // Clean up the status flag
+            localStorage.removeItem('authStatus'); 
+
+
+            // 2. Auto-Redirect Countdown Logic (The new feature)
+            let seconds = 5;
+            countdownElement.textContent = seconds;
+
+            const timer = setInterval(() => {
+                seconds--;
+                countdownElement.textContent = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    // Automatic redirection to the main page
+                    window.location.href = 'index.html';
+                }
+            }, 1000); // Update every 1 second (1000 milliseconds)
+        });
+    </script>
+</body>
+</html>

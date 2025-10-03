@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVault - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">CineVault</a>
+        <nav class="nav-links">
+            <button id="watchlist-toggle-btn"><i class="fas fa-heart"></i> Watchlist</button>
+            <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <select id="genre-filter">
+                <option value="All">Filter by Genre (All)</option>
+                </select>
+            
+            <select id="sort-by">
+                <option value="rating-desc">Sort by Rating (High)</option>
+                <option value="year-desc">Sort by Year (Newest)</option>
+                <option value="title-asc">Sort by Title (A-Z)</option>
+                <option value="rating-asc">Sort by Rating (Low)</option>
+            </select>
+        </div>
+
+        <div class="movie-grid" id="movie-grid">
+            </div>
+
+        <div class="pagination" id="pagination-controls">
+            </div>
+    </div>
+
+    <div id="movie-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-poster">
+                <img id="modal-poster" src="" alt="Movie Poster">
+            </div>
+            <div class="modal-details">
+                <h2 id="modal-title"></h2>
+                <div class="rating"><i class="fas fa-star" style="color: var(--accent-color);"></i> <span id="modal-rating"></span></div>
+                <p><strong>Year:</strong> <span id="modal-year"></span></p>
+                <p><strong>Runtime:</strong> <span id="modal-runtime"></span></p>
+                <p class="genre-tags" id="modal-genres"></p>
+                <p id="modal-description-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="watchlist.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
